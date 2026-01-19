@@ -1,0 +1,1021 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+/* NEW FONTS */
+/* FIXED NAVBAR */
+/* MAIN NAVBAR */
+.navbar{
+    width:100%;
+    padding:20px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+    background:#000;
+}
+
+/* LOGO STYLING */
+/* LOGO FINAL GOLD VERSION */
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Montserrat', sans-serif;
+    font-size:26px;
+    font-weight:800;
+    cursor:pointer;
+}
+
+.logo span{
+    color:#d4af37 !important;   /* Text Gold */
+}
+
+.logo i{
+    color:#d4af37;              /* Icon Gold */
+    font-size:28px;
+    transition:0.3s ease;
+}
+
+/* Hover glow */
+/* .logo:hover i,
+.logo:hover span{
+    text-shadow:0px 0px 10px #ffd700,
+                 0px 0px 20px #ffd700,
+                 0px 0px 30px #ffd700;
+} */
+
+
+/* RIGHT SIDE (MENU + SIGNUP) */
+.nav-right{
+    display:flex;
+    align-items:center;
+    gap:30px;
+}
+
+/* MENU LINKS */
+.navbar nav{
+    display:flex;
+    gap:30px;
+}
+.navbar nav a{
+    text-decoration:none;
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    position:relative;
+    padding-bottom:3px;
+    transition:0.3s ease;
+}
+
+/* Hover underline */
+.navbar nav a::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:-3px;
+    width:0%;
+    height:2px;
+    background:#ffffff;
+    transition:0.3s ease;
+}
+.navbar nav a:hover::after{
+    width:100%;
+}
+
+/* LOGO GLOW ANIMATION */
+.navbar nav a:hover ~ .logo .gold{
+    text-shadow:0px 0px 20px #ffd700;
+}
+
+/* SIGN UP BOX */
+.signup-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    padding: 8px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.signup-text {
+    color: black;
+    font-weight: 600;
+    opacity: 1;
+    transition: 0.3s ease;
+}
+
+.signup-logo {
+    position: absolute;
+    font-size: 18px;
+    color: black;
+    opacity: 0;
+    transition: 0.3s ease;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.signup-box:hover .signup-text {
+    opacity: 0;
+}
+
+.signup-box:hover .signup-logo {
+    opacity: 1;
+}
+
+
+/* ON HOVER */
+.signup-box:hover .signup-text{ opacity:0; }
+.signup-box:hover .signup-logo{ opacity:1; }
+/* SIGNUP HOVER → LOGO GOLD GLOW */
+.signup-box:hover ~ .logo .gold {
+    text-shadow:0px 0px 10px #ffd700,
+                 0px 0px 20px #ffd700,
+                 0px 0px 30px #ffd700,
+                 0px 0px 40px #ffd700;
+}
+
+
+
+
+
+/* HERO SECTION */
+.hero-section{
+    width:85%;
+    margin:120px auto 30px auto; /* SPACE FIX */
+    padding:40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#f6f6f6;
+    border-radius:25px;
+}
+
+.hero-section{
+    margin-top:120px;   /* FIXED NAVBAR SPACE */
+}
+.hero-text{
+    width:45%;
+}
+
+.hero-text h1{
+    font-size:55px;
+    font-weight:800;
+    line-height:60px;
+}
+
+.highlight{
+    background:#e7c839;
+    padding:5px 10px;
+}
+
+.hero-text p{
+    margin-top:20px;
+    font-size:15px;
+    color:#333;
+}
+
+.shop-btn{
+    margin-top:25px;
+    padding:12px 25px;
+    background:black;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:14px;
+}
+
+/* HERO IMAGE */
+.hero-img img{
+    width:420px;
+    height:auto;
+    border-radius:20px;
+}
+
+/* RESPONSIVE SETTINGS */
+
+/* Tablets */
+@media (max-width: 992px) {
+
+    .navbar {
+        padding: 15px 30px;
+    }
+
+    .navbar nav {
+        gap: 20px;
+    }
+
+    .hero-section {
+        width: 90%;
+        padding: 30px;
+    }
+
+    .hero-text h1 {
+        font-size: 42px;
+        line-height: 48px;
+    }
+
+    .hero-img img {
+        width: 300px;
+    }
+}
+
+
+/* Mobile Landscape */
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    .nav-right nav {
+        display: none;   /* Menu hide for now (until you add burger menu) */
+    }
+
+    .signup-box {
+        padding: 6px 14px;
+    }
+
+    .hero-section {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px;
+        gap: 20px;
+    }
+
+    .hero-text {
+        width: 100%;
+    }
+
+    .hero-img img {
+        width: 260px;
+    }
+
+    .hero-text h1 {
+        font-size: 38px;
+        line-height: 44px;
+    }
+
+    .highlight {
+        padding: 3px 8px;
+    }
+}
+
+
+/* Mobile Portrait */
+@media (max-width: 480px) {
+
+    .navbar {
+        padding: 12px 15px;
+    }
+
+    .logo {
+        font-size: 20px;
+        gap: 5px;
+    }
+
+    .logo i {
+        font-size: 22px;
+    }
+
+    .hero-section {
+        width: 92%;
+        padding: 20px;
+    }
+
+    .hero-text h1 {
+        font-size: 32px;
+        line-height: 38px;
+    }
+
+    .hero-text p {
+        font-size: 14px;
+    }
+
+    .shop-btn {
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+
+    .hero-img img {
+        width: 220px;
+    }
+}
+.navbar nav a {
+    background: none !important;
+    border: none !important;
+}
+.navbar nav a:hover {
+    color: white;       /* same color */
+}
+.navbar nav a:hover {
+    background: transparent !important;
+}
+
+/* FEATURES SECTION */
+
+/* FIXED UNIFORM FEATURE CARDS */
+.features {
+    width: 90%;
+    margin: 40px auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.feature-box {
+    flex: 1;
+    min-width: 150px;
+    max-width: 170px;
+    height: 180px;                 /* SAME HEIGHT */
+    background: #fff;
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* EQUAL SPACING AUTOMATIC */
+    align-items: center;
+}
+
+.feature-box img {
+    width: 65px;                   /* SAME IMAGE SIZE */
+    height: 65px;
+    object-fit: contain;           /* NO DISTORT */
+    margin-bottom: 8px;
+}
+
+.feature-box h4 {
+    font-size: 16px;
+    margin: 0;
+}
+
+.feature-box:hover {
+    transform: translateY(-6px);
+    box-shadow: 0px 6px 15px rgba(0,0,0,0.15);
+}
+
+
+
+
+
+
+
+
+/* RESPONSIVE GRID */
+@media (max-width: 992px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .features {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .product-grid {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .feature-box {
+        width: 130px;
+    }
+}
+
+.feature-box:nth-child(1) { border-top: 4px solid #ffb3b3; }  /* light red */
+.feature-box:nth-child(2) { border-top: 4px solid #b3ffcc; }  /* light green */
+.feature-box:nth-child(3) { border-top: 4px solid #b3e5ff; }  /* light blue */
+.feature-box:nth-child(4) { border-top: 4px solid #e0b3ff; }  /* light purple */
+.feature-box:nth-child(5) { border-top: 4px solid #ffd27f; }  /* light yellow */
+/* CSS FILE: style.css */
+/* CSS FILE: style.css */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+/* Search Bar */
+.search-bar {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.search-bar input {
+    width: 60%;
+    max-width: 500px;
+    padding: 12px 20px;
+    border-radius: 30px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.search-bar input:focus {
+    outline: none;
+    border-color: #d4af37; /* gold */
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
+}
+
+/* Product Grid */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* exactly 4 cards per row */
+    gap: 20px;
+}
+
+
+/* Card Styles */
+.card {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.card img {
+    max-width: 100%;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.card:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+.product-name {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 8px 0 4px 0;
+}
+
+.tagline {
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 5px;
+    font-style: italic;
+}
+
+.price {
+    color: #d4af37;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.buy-btn {
+    background-color: #000;
+    color: #d4af37;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.buy-btn:hover {
+    background-color: #d4af37;
+    color: #000;
+}
+
+/* Badge */
+.badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background-color: #d4af37;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* View All Button */
+.view-all-btn-container {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.view-all-btn {
+    background-color: #000;
+    color: #d4af37;
+    padding: 12px 25px;
+    font-size: 16px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.view-all-btn:hover {
+    background-color: #d4af37;
+    color: #000;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .product-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .search-bar input {
+        width: 80%;
+    }
+    .product-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .search-bar input {
+        width: 95%;
+    }
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 1024px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr); /* tablet: 2 cards per row */
+    }
+}
+
+@media (max-width: 768px) {
+    .product-grid {
+        grid-template-columns: repeat(1, 1fr); /* mobile: 1 card per row */
+    }
+}
+.card img {
+    width: 100%;           /* full card width */
+    height: 200px;         /* fixed height for all images */
+    object-fit: cover;     /* crop/scale images to fit nicely */
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+.fade-animate {
+    animation: fadeInText 1s ease-in-out;
+}
+
+@keyframes fadeInText {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* ========================================= */
+/*  PREMIUM PROMO SECTION (UPDATED)          */
+/* ========================================= */
+
+.promo-grid-section {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto 80px auto;
+}
+
+/* --- SECTION HEADING --- */
+.section-title-wrapper {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title-wrapper h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    position: relative;
+    display: inline-block;
+    color: #000;
+}
+
+.section-title-wrapper h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--brand-gold);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+.section-subtitle {
+    display: block;
+    color: #777;
+    font-size: 14px;
+    margin-top: 10px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+
+/* --- ROW 1: TWO BIG BANNERS --- */
+.big-banner-row {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.banner-half {
+    flex: 1;
+    height: 380px; /* Thoda height badhaya premium feel ke liye */
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px; /* Rounded corners */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1); /* Soft shadow */
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.banner-half:hover {
+    transform: translateY(-8px); /* Lift effect */
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+/* --- LEFT CARD: GOLD GRADIENT --- */
+.banner-gold {
+    /* Gradient instead of flat color for premium look */
+    background: linear-gradient(135deg, #d4af37 0%, #b89324 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 50px; /* Zyada padding */
+    color: #fff;
+    position: relative;
+}
+
+/* Subtle Pattern Overlay on Gold Card */
+.banner-gold::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle, transparent 20%, #000 20%, #000 80%, transparent 80%, transparent), 
+                radial-gradient(circle, transparent 20%, #000 20%, #000 80%, transparent 80%, transparent) 25px 25px, 
+                linear-gradient(#000 2px, transparent 2px) 0 -1px, 
+                linear-gradient(90deg, #000 2px, transparent 2px) -1px 0;
+    background-size: 50px 50px, 50px 50px, 25px 25px, 25px 25px;
+    opacity: 0.03; /* Very faint texture */
+}
+
+.banner-gold h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    color: #000; /* Black contrast */
+    z-index: 2;
+}
+
+.banner-gold h2 {
+    font-size: 3.5rem; /* Bigger Font */
+    font-weight: 900;
+    font-family: 'Montserrat', sans-serif;
+    margin-bottom: 15px;
+    line-height: 1;
+    color: #fff;
+    text-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    z-index: 2;
+}
+
+.banner-gold p {
+    font-weight: 500;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+    color: #f1f1f1;
+    z-index: 2;
+}
+
+/* --- RIGHT CARD: IMAGE ZOOM --- */
+.banner-img-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.banner-half:hover .banner-img-bg {
+    transform: scale(1.1); /* Smooth Zoom */
+}
+
+/* Dark Gradient Overlay for Text Readability */
+.overlay-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 40px;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    z-index: 2;
+    color: white;
+}
+
+.overlay-content h3 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.overlay-content span {
+    font-size: 1.2rem;
+    display: block;
+    margin-bottom: 20px;
+    color: var(--brand-gold);
+    font-weight: 600;
+}
+
+/* --- BUTTONS (Fixed the "Cheap" Look) --- */
+.btn-banner {
+    padding: 12px 35px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    border-radius: 50px; /* Rounded Pill Shape */
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    width: fit-content; /* BUTTON WIDTH FIX */
+    z-index: 2;
+    position: relative;
+}
+
+/* Black Button for Gold Card */
+.btn-banner-black {
+    background-color: #000;
+    color: var(--brand-gold);
+    border: 2px solid #000;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.btn-banner-black:hover {
+    background-color: transparent;
+    color: #000;
+    border-color: #000;
+    transform: translateY(-3px);
+}
+
+/* White Outline Button for Image Card */
+.btn-banner-outline {
+    border: 2px solid #fff;
+    color: #fff;
+    background: transparent;
+}
+
+.btn-banner-outline:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* --- ROW 2: SMALL BANNERS --- */
+.small-banner-row {
+    display: flex;
+    gap: 30px;
+}
+
+.small-banner {
+    flex: 1;
+    height: 280px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.small-banner:hover .banner-img-bg {
+    transform: scale(1.1);
+}
+
+.small-overlay {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 100%;
+    z-index: 2;
+}
+
+.small-overlay h4 {
+    font-size: 1.5rem;
+    color: #fff;
+    font-weight: 800;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    margin-bottom: 5px;
+}
+
+.small-overlay p {
+    color: var(--brand-gold);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+    background: rgba(0,0,0,0.6);
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .big-banner-row, .small-banner-row {
+        flex-direction: column;
+    }
+    .banner-gold h2 { font-size: 2.8rem; }
+}
+
+/* ========================================= */
+/*  PREMIUM FOOTER SECTION                   */
+/* ========================================= */
+
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    background-color: #050505; /* Deep Black matching theme */
+    color: #fff; /* White text */
+    padding: 60px 80px 20px 80px; /* Top Right Bottom Left */
+    border-top: 3px solid var(--brand-gold); /* Gold Line at Top */
+    margin-top: 0;
+}
+
+footer .col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    min-width: 200px; /* Ensure columns don't squish */
+}
+
+/* --- LOGO IN FOOTER --- */
+footer .logo {
+    margin-bottom: 25px;
+    color: #fff; /* White Logo Text */
+}
+footer .logo i, footer .logo span {
+    color: var(--brand-gold) !important; /* Gold Icon & Text */
+}
+
+/* --- HEADINGS --- */
+footer h4 {
+    font-size: 1.1rem;
+    padding-bottom: 15px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* --- LINKS & TEXT --- */
+footer p {
+    font-size: 14px;
+    margin: 0 0 10px 0;
+    color: #bbb; /* Light Grey for readable text */
+    line-height: 1.6;
+}
+
+footer a {
+    font-size: 14px;
+    text-decoration: none;
+    color: #bbb;
+    margin-bottom: 12px;
+    transition: 0.3s ease;
+    display: inline-block;
+}
+
+footer a:hover {
+    color: var(--brand-gold); /* Gold on Hover */
+    transform: translateX(5px); /* Slide effect */
+}
+
+/* --- SOCIAL ICONS --- */
+footer .follow {
+    margin-top: 20px;
+}
+
+footer .follow i {
+    color: #bbb;
+    padding-right: 15px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+footer .follow i:hover {
+    color: var(--brand-gold);
+    transform: scale(1.2);
+}
+
+/* --- INSTALL APP SECTION --- */
+footer .install .row {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+/* App Store Buttons Styling */
+.app-btn {
+    border: 1px solid #444;
+    border-radius: 6px;
+    padding: 10px 15px;
+    background-color: #111;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.app-btn:hover {
+    border-color: var(--brand-gold);
+    background-color: #000;
+}
+
+.app-btn i {
+    font-size: 24px;
+    color: #fff;
+}
+
+.app-btn span {
+    font-size: 10px;
+    color: #ccc;
+    display: block;
+    line-height: 1.1;
+}
+
+.app-btn strong {
+    font-size: 14px;
+    color: #fff;
+    font-weight: 600;
+}
+
+/* Payment Icons */
+footer .payment-icons {
+    margin-top: 10px;
+}
+footer .payment-icons i {
+    font-size: 32px;
+    margin-right: 10px;
+    color: #666; /* Muted color */
+    transition: 0.3s;
+}
+footer .payment-icons i:hover {
+    color: #fff; /* Bright on hover */
+}
+
+/* --- COPYRIGHT BAR --- */
+.copyright {
+    width: 100%;
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+    color: #777;
+    font-size: 13px;
+}
+
+.copyright span {
+    color: var(--brand-gold);
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+    footer {
+        padding: 40px 20px;
+    }
+    
+    footer .col {
+        width: 100%; /* Full width on mobile */
+        margin-bottom: 30px;
+    }
+
+    footer .install .row {
+        justify-content: flex-start;
+    }
+}
