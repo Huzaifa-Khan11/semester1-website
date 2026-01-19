@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gracious Garments</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* --- OLD STYLES --- */
+        .section-header {
+            text-align: center;
+            margin-bottom: 25px;
+            margin-top: 10px;
+        }
+        .section-header h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            color: #333;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+            font-weight: 800;
+        }
+        .section-header h2::after {
+            content: '';
+            display: block;
+            width: 50%;
+            height: 4px;
+            background: #d4af37;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- NEW ABOUT SECTION STYLES --- */
+        .home-about {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 10%;
+            background-color: #fff; /* White background to separate from products */
+            gap: 50px;
+            margin-top: 50px;
+            border-top: 1px solid #eee;
+        }
+
+        .about-img {
+            flex: 1;
+            position: relative;
+        }
+        
+        /* Image styling with Gold Border Effect */
+        .about-img img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border: 5px solid #fff; 
+        }
+        .about-img::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            border: 5px solid #d4af37; /* Gold Border Frame */
+            border-radius: 10px;
+            z-index: 0;
+        }
+        .about-img img { position: relative; z-index: 1; }
+
+        .about-content {
+            flex: 1;
+        }
+
+        .about-subtitle {
+            color: #d4af37;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 14px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .about-content h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            color: #000;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .about-content p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+
+        .read-more-btn {
+            background-color: #000;
+            color: #fff;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: 0.3s;
+            display: inline-block;
+        }
+        .read-more-btn:hover {
+            background-color: #d4af37;
+            color: #000;
+        }
+
+        /* Responsive About */
+        @media (max-width: 900px) {
+            .home-about {
+                flex-direction: column;
+                padding: 60px 5%;
+                text-align: center;
+            }
+            .about-img::before {
+                display: none; /* Remove border on mobile for cleaner look */
+            }
+            .section-header h2 { font-size: 1.8rem; }
+        }
+    </style>
+
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-shirt"></i>
+            <span>GRACIOUS GARMENTS</span>
+        </div>
+
+        <div class="nav-right">
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="view-products.html">Products</a>
+                <!-- <a href="brands.html">Brands</a> -->
+                <!-- <a href="compare.html">Compare</a> -->
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="signup-box" onclick="location.href='singup.html'">
+                <span class="signup-text">Sign Up</span>
+                <i class="fa-solid fa-user signup-logo"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section p-4">
+        <div class="hero-text">
+            <h1>
+                LET'S <br>
+                EXPLORE <br>
+                <span class="highlight">UNIQUE</span><br>
+                CLOTHES.
+            </h1>
+            <p>Live for influential and innovative fashion!</p>
+            <button class="shop-btn" onclick="location.href='#trending-section'">Shop Now</button>
+        </div>
+        <div class="hero-img">
+            <img src="images/model.png" alt="fashion model">
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features">
+        <div class="feature-box">
+            <img src="images/feature-delivery.jpeg" alt="">
+            <h4>Free Delivery</h4>
+        </div>
+        <div class="feature-box">
+            <img src="images/feature-money.jpeg" alt="">
+            <h4>Save Money</h4>
+        </div>
+        <div class="feature-box">
+            <img src="images/feature-gift.webp" alt="">
+            <h4>Gift Vouchers</h4>
+        </div>
+        <div class="feature-box">
+            <img src="images/feature-return.jpg" alt="">
+            <h4>Easy Returns</h4>
+        </div>
+        <div class="feature-box">
+            <img src="images/feature-support.avif" alt="">
+            <h4>24/7 Support</h4>
+        </div>
+    </section>
+
+
+    <div class="container">
+
+        <!-- TRENDING HEADING -->
+        <div id="trending-section" class="section-header">
+            <h2>Trending Products</h2>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search products...">
+        </div>
+
+        <!-- Product Cards -->
+        <div class="product-grid" id="productGrid">
+            <div class="card" data-name="Classic Denim">
+                <span class="badge">Trending</span>
+                <img src="images/bagyyjeans.jpeg" alt="Classic Denim">
+                <h3 class="product-name">Classic Denim</h3>
+                <p class="tagline">Big Sale — Limited Stock!</p>
+                <p class="price">$29.99</p>
+                <button class="buy-btn">Shop Now</button>
+            </div>
+            <div class="card" data-name="Urban Trouser">
+                <span class="badge">Hot</span>
+                <img src="images/baggytrouser.jpeg" alt="Urban Trouser">
+                <h3 class="product-name">Urban Trouser</h3>
+                <p class="tagline">Comfort Fit — Stylish Look</p>
+                <p class="price">$34.99</p>
+                <button class="buy-btn">Shop Now</button>
+            </div>
+            <div class="card" data-name="Printed Baggy">
+                <img src="images/Printedbaggy.jpeg" alt="Printed Baggy">
+                <h3 class="product-name">Printed Baggy</h3>
+                <p class="tagline">Limited Edition</p>
+                <p class="price">$24.99</p>
+                <button class="buy-btn">Shop Now</button>
+            </div>
+            <div class="card" data-name="Ice Silk Shirt">
+                <span class="badge">Trending</span>
+                <img src="images/IceSilk.jpeg" alt="Ice Silk Shirt">
+                <h3 class="product-name">Ice Silk Shirt</h3>
+                <p class="tagline">Soft Touch — Premium</p>
+                <p class="price">$39.99</p>
+                <button class="buy-btn">Shop Now</button>
+            </div>
+            <div class="card" data-name="Coffee Brown Jacket">
+                <img src="images/Coffe.jpeg" alt="Coffee Brown Jacket">
+                <h3 class="product-name">Coffee Brown Jacket</h3>
+                <p class="tagline">Trendy & Warm</p>
+                <p class="price">$27.99</p>
+                <button class="buy-btn">Shop Now</button>
+            </div>
+            <div class="card" data-name="Black Hoodie">
+                <span class="badge">Hot</span>
+                <img src="images/Buyblack.jpeg" alt="Black Hoodie">
+                <h3 class="product-name">Black Hoodie</h3>
+                <p class="tagline">Classic & Comfortable</p>
+                <p class="price">$31.99</p>
+                <button class="buy-btn">Shop Now</button>
+            </div>
+            <div class="card" data-name="Baggy Fit Pants">
+                <img src="images/BaggyFit.jpeg" alt="Baggy Fit Pants">
+                <h3 class="product-name">Baggy Fit Pants</h3>
+                <p class="tagline">Relaxed & Stylish</p>
+                <p class="price">$22.99</p>
+                <button class="buy-btn">Shop Now</button>
+            </div>
+            <div class="card" data-name="Classic Jeans">
+                <span class="badge">Trending</span>
+                <img src="images/bagyyjeans.jpeg" alt="Classic Jeans">
+                <h3 class="product-name">Classic Jeans</h3>
+                <p class="tagline">Everyday Essential</p>
+                <p class="price">$36.99</p>
+                <button class="buy-btn">Shop Now</button>
+            </div>
+        </div>
+
+        <!-- View All Products Button -->
+        <div class="view-all-btn-container">
+            <button class="view-all-btn" onclick="location.href='view-products.html'">View All Products</button>
+        </div>
+
+    </div>
+
+    <!-- ==================================== -->
+    <!-- NEW ABOUT SECTION ADDED HERE -->
+    <!-- ==================================== -->
+<!-- ==================================== -->
+    <!-- UPDATED ABOUT SECTION (DYNAMIC TEXT) -->
+    <!-- ==================================== -->
+    <section class="home-about">
+        <!-- Left Side Image -->
+        <div class="about-img">
+            <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="About Gracious Garments">
+        </div>
+
+        <!-- Right Side Text (Dynamic Area) -->
+        <div class="about-content">
+            <span class="about-subtitle">Who We Are</span>
+            
+            <!-- IDs added here for JS -->
+            <div id="dynamic-content">
+                <h2 id="about-heading">Redefining Fashion <br> For Everyone.</h2>
+                <div id="about-desc">
+                    <p>
+                        At <strong>Gracious Garments</strong>, we believe style is a way to say who you are without having to speak. 
+                        Started in 2024, our mission is to provide premium quality clothing that fits your lifestyle.
+                    </p>
+                    <p>
+                        We are committed to sustainable fashion, comfort, and providing an exceptional shopping experience for our customers across Pakistan.
+                    </p>
+                </div>
+            </div>
+            
+            <a href="about.html" class="read-more-btn">Read More About Us</a>
+        </div>
+    </section>
+ 
+<!-- ==================================== -->
+<!-- EXCLUSIVE OFFERS SECTION -->
+<!-- ==================================== -->
+
+<!-- Section Heading Added -->
+<div class="section-title-wrapper">
+    <h2>Exclusive Deals</h2>
+    <span class="section-subtitle">Don't Miss Out on Limited Time Offers</span>
+</div>
+
+<section class="promo-grid-section">
+    
+    <!-- ROW 1: Two Big Banners -->
+    <div class="big-banner-row">
+        
+        <!-- 1. Gold Banner (IMPROVED: Gradient + Better Button) -->
+        <div class="banner-half banner-gold">
+            <h4>Crazy Deals</h4>
+            <h2>BUY 1 GET 1 <br> FREE!</h2>
+            <p>Premium fashion is now within your reach.</p>
+            <!-- Button ab "fit-content" hai, poora faila hua nahi -->
+            <a href="#" class="btn-banner btn-banner-black">Learn More</a>
+        </div>
+
+        <!-- 2. Image Banner (IMPROVED: Dark Overlay + Zoom) -->
+        <div class="banner-half">
+            <img src="images/banner5.jpeg" alt="Fashion" class="banner-img-bg">
+            <div class="overlay-content">
+                <h3>Fresh Threads</h3>
+                <span>Up to 50% Off New Arrivals</span>
+                <a href="#" class="btn-banner btn-banner-outline">View Collection</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ROW 2: Three Small Banners -->
+    <div class="small-banner-row">
+        
+        <!-- Box 1 -->
+        <div class="small-banner">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Shoes" class="banner-img-bg">
+            <div class="small-overlay">
+                <h4>Footwear</h4>
+                <p>Flat 30% Off</p>
+            </div>
+        </div>
+
+        <!-- Box 2 -->
+        <div class="small-banner">
+            <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Dresses" class="banner-img-bg">
+            <div class="small-overlay">
+                <h4>Womens</h4>
+                <p>New Collection</p>
+            </div>
+        </div>
+
+        <!-- Box 3 -->
+        <div class="small-banner">
+            <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Mens" class="banner-img-bg">
+            <div class="small-overlay">
+                <h4>Menswear</h4>
+                <p>Starting $19.99</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==================================== -->
+
+<!-- ==================================== -->
+<!-- FOOTER SECTION -->
+<!-- ==================================== -->
+<footer>
+    
+    <!-- COLUMN 1: BRAND INFO -->
+    <div class="col">
+        <div class="logo">
+            <i class="fa-solid fa-shirt"></i>
+            <span>GRACIOUS GARMENTS</span>
+        </div>
+        <h4>Contact</h4>
+        <p><strong>Address: </strong> 123 Fashion Street, Karachi, Pakistan</p>
+        <p><strong>Phone: </strong> +92 300 1234567</p>
+        <p><strong>Hours: </strong> 10:00 - 18:00, Mon - Sat</p>
+        
+        <div class="follow">
+            <h4>Follow Us</h4>
+            <i class="fa-brands fa-facebook-f"></i>
+            <i class="fa-brands fa-twitter"></i>
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-pinterest-p"></i>
+            <i class="fa-brands fa-youtube"></i>
+        </div>
+    </div>
+
+    <!-- COLUMN 2: ABOUT LINKS -->
+    <div class="col">
+        <h4>About</h4>
+        <a href="about.html">About Us</a>
+        <a href="#">Delivery Information</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms & Conditions</a>
+        <a href="contact.html">Contact Us</a>
+    </div>
+
+    <!-- COLUMN 3: ACCOUNT LINKS -->
+    <div class="col">
+        <h4>My Account</h4>
+        <a href="signup.html">Sign In</a>
+        <a href="#">View Cart</a>
+        <a href="#">My Wishlist</a>
+        <a href="#">Track My Order</a>
+        <a href="#">Help & Support</a>
+    </div>
+
+    <!-- COLUMN 4: INSTALL APP -->
+    <div class="col install">
+        <h4>Install App</h4>
+        <p>From App Store or Google Play</p>
+        
+        <!-- App Store Buttons (CSS Designed) -->
+        <div class="row">
+            <div class="app-btn">
+                <i class="fa-brands fa-apple"></i>
+                <div>
+                    <span>Download on the</span>
+                    <strong>App Store</strong>
+                </div>
+            </div>
+            <div class="app-btn">
+                <i class="fa-brands fa-google-play"></i>
+                <div>
+                    <span>Get it on</span>
+                    <strong>Google Play</strong>
+                </div>
+            </div>
+        </div>
+
+        <p>Secured Payment Gateways</p>
+        <div class="payment-icons">
+            <i class="fa-brands fa-cc-visa" style="color:#1a1f71;"></i>
+            <i class="fa-brands fa-cc-mastercard" style="color:#eb001b;"></i>
+            <i class="fa-brands fa-cc-amex" style="color:#27aee3;"></i>
+            <!-- <i class="fa-brands fa-cc-paypal" style="color:#003087;"></i> -->
+        </div>
+    </div>
+
+    <!-- COPYRIGHT BAR -->
+    <div class="copyright">
+        <p>© 2024, Gracious Garments - Designed with <span style="color:red;">&hearts;</span> by <span>You</span></p>
+    </div>
+
+</footer>
+    
+    <!-- FOOTER (Aap chahein to add kr skte hain bad ma) -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>

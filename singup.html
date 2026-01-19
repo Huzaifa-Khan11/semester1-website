@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Gracious Garments</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* --- GLOBAL RESET --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: #f4f4f4; }
+        
+        /* --- BRAND COLORS --- */
+        :root {
+            --brand-gold: #d4af37;
+            --brand-black: #000000;
+        }
+
+        /* ========================================= */
+        /*  1. ANIMATED NAVBAR STYLES                */
+        /* ========================================= */
+        .navbar {
+            width: 100%;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #000;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            display: flex; align-items: center; gap: 10px;
+            font-family: 'Montserrat', sans-serif; font-size: 24px; font-weight: 800;
+            color: #fff; text-decoration: none; cursor: pointer;
+        }
+        .logo i, .logo span { color: var(--brand-gold); transition: 0.3s ease; }
+
+        .nav-right { display: flex; align-items: center; gap: 30px; }
+        .nav-right nav { display: flex; gap: 20px; }
+        
+        .nav-right nav a {
+            text-decoration: none; color: #fff; font-weight: 500; transition: 0.3s;
+        }
+        .nav-right nav a:hover, .nav-right nav a.active { color: var(--brand-gold); }
+
+        /* --- SIGN UP ANIMATION BOX --- */
+        .signup-box {
+            display: flex; align-items: center; justify-content: center;
+            background: white; padding: 8px 18px; border-radius: 10px;
+            cursor: pointer; position: relative; overflow: hidden;
+            width: 110px; height: 40px; transition: 0.3s;
+        }
+
+        .signup-text {
+            color: black; font-weight: 700; font-size: 14px;
+            opacity: 1; transition: 0.3s ease; position: absolute;
+        }
+
+        .signup-logo {
+            font-size: 18px; color: black; opacity: 0;
+            transition: 0.3s ease; position: absolute; transform: scale(0.5);
+        }
+
+        .signup-box:hover .signup-text { opacity: 0; transform: translateY(-20px); }
+        .signup-box:hover .signup-logo { opacity: 1; transform: scale(1); }
+        
+        /* Glow Effect on Logo when hovering button */
+        .signup-box:hover ~ .logo i, .signup-box:hover ~ .logo span {
+            text-shadow: 0 0 15px var(--brand-gold);
+        }
+
+        /* ========================================= */
+        /*  2. SIGN UP PAGE CONTENT                  */
+        /* ========================================= */
+        .signup-container {
+            min-height: 90vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .signup-card {
+            display: flex;
+            width: 1000px;
+            max-width: 100%;
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        /* LEFT SIDE: IMAGE */
+        .signup-image {
+            flex: 1;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1532453288672-3a27e9be9efd?q=80&w=1000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-align: center;
+            padding: 40px;
+        }
+        .signup-image h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--brand-gold);
+        }
+        .signup-image p { font-size: 1rem; opacity: 0.9; }
+
+        /* RIGHT SIDE: FORM */
+        .signup-form {
+            flex: 1;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-header { text-align: center; margin-bottom: 30px; }
+        .form-header h2 { font-size: 2rem; color: #333; margin-bottom: 5px; }
+        .form-header p { color: #666; font-size: 14px; }
+
+        /* Inputs */
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px 12px 45px; /* Space for icon */
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+        .input-group input:focus {
+            border-color: var(--brand-gold);
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Terms Checkbox */
+        .terms {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 25px;
+        }
+        .terms input { accent-color: var(--brand-gold); cursor: pointer; }
+
+        /* Button */
+        .create-btn {
+            background: #000;
+            color: #fff;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .create-btn:hover { background: var(--brand-gold); color: #000; }
+
+        /* Login Link */
+        .login-link { text-align: center; margin-top: 20px; font-size: 14px; }
+        .login-link a { color: var(--brand-gold); text-decoration: none; font-weight: bold; }
+        .login-link a:hover { text-decoration: underline; }
+
+        /* Error Message */
+        .error-msg {
+            color: red; font-size: 12px; text-align: center;
+            margin-bottom: 10px; display: none;
+        }
+
+        /* ========================================= */
+        /*  3. PREMIUM FOOTER STYLES                 */
+        /* ========================================= */
+        footer {
+            display: flex; flex-wrap: wrap; justify-content: space-between;
+            background-color: #050505; color: #fff;
+            padding: 60px 80px 20px 80px;
+            border-top: 3px solid var(--brand-gold);
+        }
+
+        footer .col {
+            display: flex; flex-direction: column; align-items: flex-start;
+            margin-bottom: 20px; min-width: 200px;
+        }
+
+        footer .logo { margin-bottom: 25px; color: #fff; }
+        
+        footer h4 {
+            font-size: 1.1rem; padding-bottom: 15px; font-family: 'Montserrat', sans-serif;
+            font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        footer p { font-size: 14px; margin: 0 0 10px 0; color: #bbb; line-height: 1.6; }
+
+        footer a {
+            font-size: 14px; text-decoration: none; color: #bbb;
+            margin-bottom: 12px; transition: 0.3s ease; display: inline-block;
+        }
+        footer a:hover { color: var(--brand-gold); transform: translateX(5px); }
+
+        footer .follow { margin-top: 20px; }
+        footer .follow i {
+            color: #bbb; padding-right: 15px; cursor: pointer;
+            font-size: 18px; transition: 0.3s;
+        }
+        footer .follow i:hover { color: var(--brand-gold); transform: scale(1.2); }
+
+        .app-btn {
+            border: 1px solid #444; border-radius: 6px; padding: 10px 15px;
+            background-color: #111; display: flex; align-items: center; gap: 10px;
+            cursor: pointer; transition: 0.3s; margin-bottom: 10px;
+        }
+        .app-btn:hover { border-color: var(--brand-gold); background-color: #000; }
+        .app-btn i { font-size: 24px; color: #fff; }
+        .app-btn span { font-size: 10px; color: #ccc; display: block; line-height: 1.1; }
+        .app-btn strong { font-size: 14px; color: #fff; font-weight: 600; }
+        
+        footer .install .row { display: flex; gap: 10px; margin-top: 10px; margin-bottom: 20px; }
+        
+        footer .payment-icons i { font-size: 32px; margin-right: 10px; transition: 0.3s; }
+        footer .payment-icons i:hover { color: #fff; }
+
+        .copyright {
+            width: 100%; text-align: center; margin-top: 40px;
+            padding-top: 20px; border-top: 1px solid #333; color: #777; font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .navbar { padding: 15px 20px; flex-direction: column; gap: 15px; }
+            .nav-right nav { display: none; }
+            .signup-card { flex-direction: column; }
+            .signup-image { padding: 40px 20px; height: 200px; }
+            .signup-form { padding: 30px; }
+            footer { padding: 40px 20px; }
+            footer .col { width: 100%; margin-bottom: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ANIMATED NAVBAR -->
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <i class="fa-solid fa-shirt"></i>
+            <span>GRACIOUS GARMENTS</span>
+        </a>
+        <div class="nav-right">
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="view-products.html">Products</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            
+            <!-- Animated Signup Box -->
+            <div class="signup-box" onclick="location.href='signup.html'">
+                <span class="signup-text">Sign Up</span>
+                <i class="fa-solid fa-user signup-logo"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- SIGN UP SECTION -->
+    <div class="signup-container">
+        <div class="signup-card">
+            
+            <!-- Left Image Side -->
+            <div class="signup-image">
+                <h2>Join The Trend</h2>
+                <p>Create an account to unlock exclusive offers and explore our premium collection.</p>
+            </div>
+
+            <!-- Right Form Side -->
+            <div class="signup-form">
+                <div class="form-header">
+                    <h2>Create Account</h2>
+                    <p>Please fill in the details below</p>
+                </div>
+
+                <form id="signupForm" onsubmit="return validateForm(event)">
+                    
+                    <div class="error-msg" id="errorMsg">Passwords do not match!</div>
+
+                    <div class="input-group">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" placeholder="Full Name" required>
+                    </div>
+
+                    <div class="input-group">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" placeholder="Email Address" required>
+                    </div>
+
+                    <div class="input-group">
+                        <i class="fa-solid fa-phone"></i>
+                        <input type="tel" placeholder="Phone Number" required>
+                    </div>
+
+                    <div class="input-group">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="password" placeholder="Password" required>
+                    </div>
+
+                    <div class="input-group">
+                        <i class="fa-solid fa-key"></i>
+                        <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+                    </div>
+
+                    <div class="terms">
+                        <input type="checkbox" required>
+                        <span>I agree to the Terms & Conditions</span>
+                    </div>
+
+                    <button type="submit" class="create-btn">Sign Up</button>
+
+                    <div class="login-link">
+                        Already have an account? <a href="#">Login Here</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- PREMIUM FOOTER -->
+    <footer>
+        <div class="col">
+            <div class="logo">
+                <i class="fa-solid fa-shirt"></i>
+                <span>GRACIOUS GARMENTS</span>
+            </div>
+            <h4>Contact</h4>
+            <p><strong>Address: </strong> 123 Fashion Street, Karachi, Pakistan</p>
+            <p><strong>Phone: </strong> +92 300 1234567</p>
+            <p><strong>Hours: </strong> 10:00 - 18:00, Mon - Sat</p>
+            
+            <div class="follow">
+                <h4>Follow Us</h4>
+                <i class="fa-brands fa-facebook-f"></i>
+                <i class="fa-brands fa-twitter"></i>
+                <i class="fa-brands fa-instagram"></i>
+                <i class="fa-brands fa-pinterest-p"></i>
+                <i class="fa-brands fa-youtube"></i>
+            </div>
+        </div>
+    
+        <div class="col">
+            <h4>About</h4>
+            <a href="about.html">About Us</a>
+            <a href="#">Delivery Information</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+    
+        <div class="col">
+            <h4>My Account</h4>
+            <a href="signup.html">Sign In</a>
+            <a href="#">View Cart</a>
+            <a href="#">My Wishlist</a>
+            <a href="#">Track My Order</a>
+            <a href="#">Help & Support</a>
+        </div>
+    
+        <div class="col install">
+            <h4>Install App</h4>
+            <p>From App Store or Google Play</p>
+            
+            <div class="row">
+                <div class="app-btn">
+                    <i class="fa-brands fa-apple"></i>
+                    <div>
+                        <span>Download on the</span>
+                        <strong>App Store</strong>
+                    </div>
+                </div>
+                <div class="app-btn">
+                    <i class="fa-brands fa-google-play"></i>
+                    <div>
+                        <span>Get it on</span>
+                        <strong>Google Play</strong>
+                    </div>
+                </div>
+            </div>
+    
+            <p>Secured Payment Gateways</p>
+            <div class="payment-icons">
+                <i class="fa-brands fa-cc-visa" style="color:#1a1f71;"></i>
+                <i class="fa-brands fa-cc-mastercard" style="color:#eb001b;"></i>
+                <i class="fa-brands fa-cc-amex" style="color:#27aee3;"></i>
+            </div>
+        </div>
+    
+        <div class="copyright">
+            <p>© 2024, Gracious Garments - Designed with <span style="color:red;">&hearts;</span> by <span>You</span></p>
+        </div>
+    </footer>
+
+    <!-- Script for Password Match -->
+    <script>
+        function validateForm(e) {
+            e.preventDefault();
+            
+            const pass = document.getElementById('password').value;
+            const confirmPass = document.getElementById('confirmPassword').value;
+            const errorMsg = document.getElementById('errorMsg');
+
+            if (pass !== confirmPass) {
+                errorMsg.style.display = 'block';
+                return false;
+            } else {
+                errorMsg.style.display = 'none';
+                alert('Account Created Successfully!');
+                window.location.href = "index.html";
+            }
+        }
+    </script>
+
+</body>
+</html>

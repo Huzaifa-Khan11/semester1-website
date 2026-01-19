@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products - Gracious Garments</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* --- RESET & FONTS --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        
+        body { 
+            background-color: #f9f9f9; 
+            padding-top: 80px; /* Space for Fixed Navbar */
+        }
+
+        /* --- BRAND COLORS --- */
+        :root {
+            --brand-gold: #d4af37;
+            --brand-black: #000000;
+        }
+
+        /* ========================================= */
+        /*  1. NAVBAR (WHITE LINE HOVER STYLE)       */
+        /* ========================================= */
+        .navbar {
+            width: 100%;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #000;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            display: flex; align-items: center; gap: 10px;
+            font-family: 'Montserrat', sans-serif; font-size: 24px; font-weight: 800;
+            color: #fff; text-decoration: none; cursor: pointer;
+        }
+        .logo i, .logo span { color: var(--brand-gold); transition: 0.3s ease; }
+
+        .nav-right { display: flex; align-items: center; gap: 30px; }
+        .nav-right nav { display: flex; gap: 20px; }
+        
+        .nav-right nav a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+            transition: 0.3s;
+            position: relative; /* Required for the line */
+            padding-bottom: 5px;
+        }
+
+        /* WHITE LINE ANIMATION (::after) */
+        .nav-right nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0%;
+            height: 2px;
+            background: #ffffff; /* White Line */
+            transition: 0.3s ease;
+        }
+
+        /* Hover karne par line poori hogi */
+        .nav-right nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Active Page (Products) ko Gold rakha hai taaki pata chale ye konsa page hai */
+        .nav-right nav a.active {
+            color: var(--brand-gold);
+        }
+
+        /* --- SIGN UP ANIMATION BOX --- */
+        .signup-box {
+            display: flex; align-items: center; justify-content: center;
+            background: white; padding: 8px 18px; border-radius: 10px;
+            cursor: pointer; position: relative; overflow: hidden;
+            width: 110px; height: 40px; transition: 0.3s;
+        }
+
+        .signup-text {
+            color: black; font-weight: 700; font-size: 14px;
+            opacity: 1; transition: 0.3s ease; position: absolute;
+        }
+
+        .signup-logo {
+            font-size: 18px; color: black; opacity: 0;
+            transition: 0.3s ease; position: absolute; transform: scale(0.5);
+        }
+
+        .signup-box:hover .signup-text { opacity: 0; transform: translateY(-20px); }
+        .signup-box:hover .signup-logo { opacity: 1; transform: scale(1); }
+        
+        /* Optional: Make Logo Glow when hovering button */
+        .signup-box:hover ~ .logo i, .signup-box:hover ~ .logo span {
+            text-shadow: 0 0 15px var(--brand-gold);
+        }
+
+
+        /* --- 2. BANNER SECTION --- */
+        .page-banner {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=1470&auto=format&fit=crop');
+            background-size: cover; background-position: center;
+            display: flex; justify-content: center; align-items: center; text-align: center;
+        }
+        .banner-content h1 {
+            color: #fff; font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem; text-transform: uppercase; letter-spacing: 3px;
+        }
+        .banner-content span { color: var(--brand-gold); } 
+
+        /* --- 3. HEADING & SEARCH --- */
+        .section-header { text-align: center; margin: 50px 0 30px 0; }
+        .section-header h2 {
+            font-family: 'Montserrat', sans-serif; font-size: 2.5rem;
+            color: #333; text-transform: uppercase; position: relative; display: inline-block;
+        }
+        .section-header h2::after {
+            content: ''; display: block; width: 60%; height: 4px;
+            background: var(--brand-gold); margin: 10px auto 0;
+        }
+
+        .search-container { text-align: center; margin-bottom: 40px; }
+        .search-container input {
+            width: 90%; max-width: 600px; padding: 15px 25px;
+            border-radius: 50px; border: 2px solid #ddd;
+            font-size: 16px; outline: none; transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .search-container input:focus {
+            border-color: var(--brand-gold); box-shadow: 0 5px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        /* --- 4. PRODUCT GRID & CARDS --- */
+        .container {
+            max-width: 1200px; margin: 0 auto; padding-bottom: 50px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); 
+            gap: 30px; padding: 0 20px; justify-items: center; 
+        }
+
+        .product-card {
+            background: #fff; border-radius: 15px; overflow: hidden;
+            border: 1px solid #eee; transition: all 0.4s ease; position: relative;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.05); width: 100%; max-width: 350px;
+        }
+        .product-card:hover {
+            transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            border-color: var(--brand-gold);
+        }
+
+        .image-box {
+            height: 300px; position: relative; overflow: hidden; background: #f4f4f4;
+        }
+        .image-box img {
+            width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;
+        }
+        .product-card:hover .image-box img { transform: scale(1.1); }
+
+        .icons-overlay {
+            position: absolute; bottom: -60px; left: 0; width: 100%; padding: 10px 0;
+            background: rgba(255, 255, 255, 0.95); display: flex; justify-content: center;
+            align-items: center; gap: 15px; transition: bottom 0.4s ease; border-top: 1px solid #eee;
+        }
+        .product-card:hover .icons-overlay { bottom: 0; }
+
+        .icon-btn {
+            width: 35px; height: 35px; border-radius: 50%; background: #000;
+            color: #fff; display: flex; justify-content: center; align-items: center;
+            border: none; cursor: pointer; transition: 0.3s;
+        }
+        .icon-btn:hover { background: var(--brand-gold); }
+
+        .add-cart-btn {
+            background: var(--brand-gold); color: #fff; border: none; padding: 8px 18px;
+            border-radius: 20px; font-size: 13px; font-weight: bold; cursor: pointer;
+            display: flex; align-items: center; gap: 5px;
+        }
+        .add-cart-btn:hover { background: #b89628; }
+
+        .info-box { padding: 15px; text-align: center; }
+        .product-name { font-size: 16px; font-weight: 700; color: #222; margin-bottom: 5px; }
+        .price { color: var(--brand-gold); font-weight: 800; font-size: 18px; }
+
+        /* ========================================= */
+        /*  5. PREMIUM FOOTER STYLES                 */
+        /* ========================================= */
+        footer {
+            display: flex; flex-wrap: wrap; justify-content: space-between;
+            background-color: #050505; color: #fff;
+            padding: 60px 80px 20px 80px;
+            border-top: 3px solid var(--brand-gold);
+            margin-top: 50px;
+        }
+
+        footer .col {
+            display: flex; flex-direction: column; align-items: flex-start;
+            margin-bottom: 20px; min-width: 200px;
+        }
+
+        footer .logo-foot { margin-bottom: 25px; color: #fff; font-size: 24px; font-weight: 800; font-family: 'Montserrat', sans-serif; }
+        footer .logo-foot i, footer .logo-foot span { color: var(--brand-gold) !important; }
+
+        footer h4 {
+            font-size: 1.1rem; padding-bottom: 15px; font-family: 'Montserrat', sans-serif;
+            font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        footer p { font-size: 14px; margin: 0 0 10px 0; color: #bbb; line-height: 1.6; }
+
+        footer a {
+            font-size: 14px; text-decoration: none; color: #bbb;
+            margin-bottom: 12px; transition: 0.3s ease; display: inline-block;
+        }
+        footer a:hover { color: var(--brand-gold); transform: translateX(5px); }
+
+        footer .follow { margin-top: 20px; }
+        footer .follow i {
+            color: #bbb; padding-right: 15px; cursor: pointer;
+            font-size: 18px; transition: 0.3s;
+        }
+        footer .follow i:hover { color: var(--brand-gold); transform: scale(1.2); }
+
+        .app-btn {
+            border: 1px solid #444; border-radius: 6px; padding: 10px 15px;
+            background-color: #111; display: flex; align-items: center; gap: 10px;
+            cursor: pointer; transition: 0.3s; margin-bottom: 10px; width: 100%; max-width: 180px;
+        }
+        .app-btn:hover { border-color: var(--brand-gold); background-color: #000; }
+        .app-btn i { font-size: 24px; color: #fff; }
+        .app-btn span { font-size: 10px; color: #ccc; display: block; line-height: 1.1; }
+        .app-btn strong { font-size: 14px; color: #fff; font-weight: 600; }
+        
+        footer .install .row-custom { display: flex; gap: 10px; margin-top: 10px; margin-bottom: 20px; }
+        
+        footer .payment-icons i { font-size: 32px; margin-right: 10px; transition: 0.3s; }
+        footer .payment-icons i:hover { color: #fff; }
+
+        .copyright {
+            width: 100%; text-align: center; margin-top: 40px;
+            padding-top: 20px; border-top: 1px solid #333; color: #777; font-size: 13px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .navbar { padding: 15px 20px; flex-direction: column; gap: 15px; }
+            .nav-right nav { display: none; }
+            .banner-content h1 { font-size: 2rem; }
+            footer { padding: 40px 20px; }
+            footer .col { width: 100%; margin-bottom: 30px; }
+            footer .install .row-custom { flex-direction: row; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <i class="fa-solid fa-shirt"></i>
+            <span>GRACIOUS GARMENTS</span>
+        </a>
+        <div class="nav-right">
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <!-- Active class has gold text, others have white line hover -->
+                <a href="view-products.html" class="active">Products</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            
+            <!-- Animated Signup Box -->
+            <div class="signup-box" onclick="location.href='singup.html'">
+                <span class="signup-text">Sign Up</span>
+                <i class="fa-solid fa-user signup-logo"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- BANNER -->
+    <section class="page-banner">
+        <div class="banner-content">
+            <h1>Our <span>Collection</span></h1>
+            <p style="color:white; letter-spacing:1px;">Premium Quality & Exclusive Designs</p>
+        </div>
+    </section>
+
+    <!-- HEADING & SEARCH -->
+    <section class="section-header">
+        <h2>All Products</h2>
+    </section>
+
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search for T-shirts, Jeans, Jackets...">
+    </div>
+
+    <!-- PRODUCT GRID -->
+    <div class="container">
+        <div class="products-grid" id="productsGrid">
+            <!-- JS will inject cards here -->
+        </div>
+    </div>
+
+    <!-- PREMIUM FOOTER -->
+    <footer>
+        <div class="col">
+            <div class="logo-foot">
+                <i class="fa-solid fa-shirt"></i>
+                <span>GRACIOUS GARMENTS</span>
+            </div>
+            <h4>Contact</h4>
+            <p><strong>Address: </strong> 123 Fashion Street, Karachi, Pakistan</p>
+            <p><strong>Phone: </strong> +92 300 1234567</p>
+            <p><strong>Hours: </strong> 10:00 - 18:00, Mon - Sat</p>
+            
+            <div class="follow">
+                <h4>Follow Us</h4>
+                <i class="fa-brands fa-facebook-f"></i>
+                <i class="fa-brands fa-twitter"></i>
+                <i class="fa-brands fa-instagram"></i>
+                <i class="fa-brands fa-pinterest-p"></i>
+                <i class="fa-brands fa-youtube"></i>
+            </div>
+        </div>
+    
+        <div class="col">
+            <h4>About</h4>
+            <a href="about.html">About Us</a>
+            <a href="#">Delivery Information</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+    
+        <div class="col">
+            <h4>My Account</h4>
+            <a href="singup.html">Sign In</a>
+            <a href="#">View Cart</a>
+            <a href="#">My Wishlist</a>
+            <a href="#">Track My Order</a>
+            <a href="#">Help & Support</a>
+        </div>
+    
+        <div class="col install">
+            <h4>Install App</h4>
+            <p>From App Store or Google Play</p>
+            
+            <div class="row-custom">
+                <div class="app-btn">
+                    <i class="fa-brands fa-apple"></i>
+                    <div>
+                        <span>Download on the</span>
+                        <strong>App Store</strong>
+                    </div>
+                </div>
+                <div class="app-btn">
+                    <i class="fa-brands fa-google-play"></i>
+                    <div>
+                        <span>Get it on</span>
+                        <strong>Google Play</strong>
+                    </div>
+                </div>
+            </div>
+    
+            <p>Secured Payment Gateways</p>
+            <div class="payment-icons">
+                <i class="fa-brands fa-cc-visa" style="color:#1a1f71;"></i>
+                <i class="fa-brands fa-cc-mastercard" style="color:#eb001b;"></i>
+                <i class="fa-brands fa-cc-amex" style="color:#27aee3;"></i>
+            </div>
+        </div>
+    
+        <div class="copyright">
+            <p>© 2024, Gracious Garments - Designed with <span style="color:red;">&hearts;</span> by <span>You</span></p>
+        </div>
+    </footer>
+
+    <!-- SCRIPT -->
+    <script>
+        // 30 PRODUCTS ARRAY
+        const products = [
+            { name: "Mens Baggy Trouser", img: "images/Mens Baggy Trouser.webp", price: "$29.99" },
+            { name: "Girls Crop Shirt", img: "images/Girls Crop Shirt.jpeg", price: "$19.99" },
+            { name: "Mens Oversized T-Shirt", img: "images/Mens Oversized T-Shirt.webp", price: "$24.99" },
+            { name: "Womens High Waist Jeans", img: "images/Womens High Waist Jeans.webp", price: "$34.99" },
+            { name: "Mens Hooded Jacket", img: "images/Mens Hooded Jacket.jpeg", price: "$49.99" },
+            { name: "Womens Flowery Dress", img: "images/Womens Flowery Dress.jpeg", price: "$39.99" },
+            { name: "Unisex Graphic Tee", img: "images/Unisex Graphic Tee.jpeg", price: "$22.00" },
+            { name: "Girls Baggy Pants", img: "images/Girls Baggy Pants.jpeg", price: "$28.50" },
+            { name: "Mens Slim Fit Shirt", img: "images/Mens Slim Fit Shirt.jpeg", price: "$32.00" },
+            { name: "Womens Crop Top", img: "images/Womens Crop Top.jpeg", price: "$15.99" },
+            { name: "Mens Denim Jacket", img: "images/Mens Denim Jacket.jpeg", price: "$55.00" },
+            { name: "Womens Wide Leg Pants", img: "images/Womens Wide Leg Pants.jpeg", price: "$29.99" },
+            { name: "Girls Hoodie", img: "images/Girls Hoodie.jpeg", price: "$35.00" },
+            { name: "Mens Jogger Pants", img: "images/Mens Jogger Pants.jpeg", price: "$27.99" },
+            { name: "Womens Skater Skirt", img: "images/Womens Skater Skirt.jpeg", price: "$24.99" },
+            { name: "Mens Printed Shirt", img: "images/Mens Printed Shirt.jpeg", price: "$31.50" },
+            { name: "Womens Cardigan", img: "images/Womens Cardigan.jpeg", price: "$42.00" },
+            { name: "Unisex Windbreaker", img: "images/Unisex Windbreaker.jpeg", price: "$50.00" },
+            { name: "Girls Denim Shorts", img: "images/Girls Denim Shorts.jpeg", price: "$18.99" },
+            { name: "Mens Formal Pants", img: "images/Mens Formal Pants.jpeg", price: "$38.00" },
+            { name: "Womens Tunic", img: "images/Womens Tunic.jpeg", price: "$26.50" },
+            { name: "Mens Polo Shirt", img: "images/Mens Polo Shirt.jpeg", price: "$29.00" },
+            { name: "Womens Palazzo Pants", img: "images/Womens Palazzo Pants.jpeg", price: "$33.00" },
+            { name: "Girls T-Shirt Dress", img: "images/Girls T-Shirt Dress.jpeg", price: "$21.99" },
+            { name: "Mens Sweatshirt", img: "images/Mens Sweatshirt.jpeg", price: "$36.00" },
+            { name: "Womens Blazer", img: "images/Womens Blazer.jpeg", price: "$59.99" },
+            { name: "Unisex Hoodie", img: "images/Unisex Hoodie.jpeg", price: "$39.99" },
+            { name: "Girls Leggings", img: "images/Girls Leggings.jpeg", price: "$14.99" },
+            { name: "Mens Shorts", img: "images/Mens Shorts.jpeg", price: "$19.50" },
+            { name: "Womens Tank Top", img: "images/Womens Tank Top.jpeg", price: "$12.99" }
+        ];
+
+        const productGrid = document.getElementById('productsGrid');
+        const searchInput = document.getElementById('searchInput');
+
+        // DISPLAY FUNCTION
+        function displayProducts(items) {
+            productGrid.innerHTML = ""; 
+
+            if (items.length === 0) {
+                productGrid.style.display = 'block'; 
+                productGrid.innerHTML = "<p style='text-align:center; width:100%; font-size:18px; color:#666; margin-top:20px;'>No products found matching your search.</p>";
+                return;
+            } else {
+                productGrid.style.display = 'grid'; 
+            }
+
+            items.forEach(product => {
+                const card = document.createElement('div');
+                card.classList.add('product-card');
+
+                card.innerHTML = `
+                    <div class="image-box">
+                        <img src="${product.img}" alt="${product.name}" onerror="this.src='https://via.placeholder.com/300?text=Image+Not+Found'">
+                        
+                        <!-- Overlay Icons -->
+                        <div class="icons-overlay">
+                            <button class="icon-btn"><i class="fa-regular fa-heart"></i></button>
+                            <button class="add-cart-btn"><i class="fa-solid fa-cart-shopping"></i> Add</button>
+                            <button class="icon-btn"><i class="fa-regular fa-eye"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="price">${product.price}</p>
+                    </div>
+                `;
+
+                productGrid.appendChild(card);
+            });
+        }
+
+        // INITIAL LOAD
+        displayProducts(products);
+
+        // SEARCH LOGIC
+        searchInput.addEventListener('keyup', (e) => {
+            const searchString = e.target.value.toLowerCase();
+            const filteredProducts = products.filter(product => {
+                return product.name.toLowerCase().includes(searchString);
+            });
+            displayProducts(filteredProducts);
+        });
+    </script>
+
+</body>
+</html>
